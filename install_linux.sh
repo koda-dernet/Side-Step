@@ -85,7 +85,7 @@ echo "  First run downloads ~5 GB of wheels."
 echo ""
 
 cd "$SIDE_DIR"
-if uv sync; then
+if uv sync --extra full; then
     ok "Side-Step dependencies installed"
 else
     fail "Dependency sync failed. Check the output above."
@@ -414,7 +414,7 @@ else
 fi
 echo ""
 echo "  To update later:"
-echo "    cd \"$SIDE_DIR\" && git pull && uv sync"
+echo "    cd \"$SIDE_DIR\" && git pull && uv sync --extra full"
 echo ""
 echo "  IMPORTANT:"
 echo "    - Never rename checkpoint folders"

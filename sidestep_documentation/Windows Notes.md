@@ -15,7 +15,7 @@ The installer handles everything:
 
 - Installs `uv` (if not already present)
 - Installs Python 3.11
-- Runs `uv sync` for all dependencies
+- Runs `uv sync --extra full` for all dependencies
 - Installs Electron GUI dependencies (`npm install`)
 - Optionally downloads model checkpoints (pinned to tested revisions)
 

@@ -312,7 +312,8 @@ def main() -> int:
         except ImportError:
             print(
                 "[FAIL] GUI dependencies not installed.\n"
-                "       Install with: pip install side-step[gui]",
+                "       Install with: uv sync --extra gui   (or --extra full)\n"
+                "       pip users:    pip install -e \".[gui]\"",
                 file=sys.stderr,
             )
             return 1

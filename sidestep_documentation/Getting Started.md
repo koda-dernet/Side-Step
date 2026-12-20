@@ -83,7 +83,7 @@ You can re-run setup at any time from the main menu: **Settings**.
 
 ## Included Automatically
 
-Everything is installed by `uv sync` -- no extras, no manual pip installs:
+Everything is installed by `uv sync --extra full` (what the installers run) -- no manual pip installs. Plain `uv sync` installs only the training core and leaves out the GUI, LyCORIS, optimizers and analysis tools:
 
 - **Flash Attention 2** -- Prebuilt wheels, no compilation. Auto-detected on Ampere+ GPUs (RTX 30xx+). Falls back to SDPA on older hardware or macOS. See [[VRAM Optimization Guide]].
 - **Gradient checkpointing** -- Enabled by default. Cuts VRAM dramatically (~7 GiB for batch size 1, down from 20-42 GiB without it). See [[VRAM Optimization Guide]].

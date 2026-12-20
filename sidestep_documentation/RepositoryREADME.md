@@ -178,7 +178,7 @@ git clone https://github.com/koda-dernet/Side-Step.git
 cd Side-Step
 
 # 3. Install dependencies (includes PyTorch with CUDA + Flash Attention)
-uv sync
+uv sync --extra full
 
 # 4. First run will guide you through setup (checkpoint path, etc.)
 uv run python train.py
@@ -205,7 +205,7 @@ ACE-Step repo). Options:
 
 ### Included automatically
 
-Everything is installed by `uv sync` -- no extras, no manual pip installs:
+Everything is installed by `uv sync --extra full` (what the installers run) -- no manual pip installs. Plain `uv sync` installs only the training core and leaves out the GUI, LyCORIS, optimizers and analysis tools:
 
 - **Flash Attention 2** -- Prebuilt wheels, no compilation. Auto-detected on Ampere+ GPUs (RTX 30xx+). Falls back to SDPA on older hardware or macOS.
 - **Gradient checkpointing** -- Enabled by default. Cuts VRAM dramatically (~7 GiB for batch size 1, down from 20-42 GiB without it).
@@ -351,7 +351,7 @@ Side-Step is optimized for both heavy Cloud GPUs (H100/A100) and local "underpow
 ```text
 Side-Step/                       <-- Standalone project root
 ├── train.py                     <-- Your main entry point
-├── pyproject.toml               <-- Dependencies (uv sync installs everything)
+├── pyproject.toml               <-- Dependencies (uv sync --extra full installs everything)
 ├── requirements-sidestep.txt    <-- Fallback for plain pip
 ├── install_windows.bat          <-- Windows easy installer (double-click)
 ├── install_windows.ps1          <-- PowerShell installer script
