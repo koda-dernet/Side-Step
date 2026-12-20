@@ -97,6 +97,7 @@ Write-Host "  First run downloads ~5 GB of wheels.`n"
 Set-Location $sideDir
 try {
     uv sync
+    if ($LASTEXITCODE -ne 0) { throw "uv sync exited with code $LASTEXITCODE" }
     Write-Ok "Side-Step dependencies installed"
 } catch {
     Write-Fail "Dependency sync failed. Check the output above for errors."

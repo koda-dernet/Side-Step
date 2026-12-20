@@ -155,7 +155,9 @@ def resolve_target_modules(
 
     Args:
         target_modules: Fallback list of module patterns (e.g. ["q_proj"]).
-        attention_type: One of "self", "cross", or "both".
+        attention_type: One of "self", "cross", "both", or "none".
+            "none" opts out of attention training entirely; only MLP
+            modules are targeted (requires *target_mlp*).
         self_target_modules: Per-type projections for self-attention
             (only used when *attention_type* is "both").
         cross_target_modules: Per-type projections for cross-attention
@@ -188,8 +190,24 @@ def resolve_target_modules(
 
         resolve_target_modules(["q_proj"], "self", target_mlp=True)
         -> ["self_attn.q_proj", "gate_proj", "up_proj", "down_proj"]
+
+        resolve_target_modules(["q_proj"], "none", target_mlp=True)
+        -> ["gate_proj", "up_proj", "down_proj"]
+
+    Raises:
+        ValueError: If *attention_type* is "none" and *target_mlp* is
+            False (nothing would be trained).
     """
-    if attention_type == "both":
+    if attention_type == "none":
+        if not target_mlp:
+            raise ValueError(
+                "attention_type='none' opts out of attention training, so "
+                "target_mlp must be enabled -- otherwise there is nothing "
+                "to train. Drop --no-target-mlp or pick another "
+                "--attention-type."
+            )
+        resolved = []
+    elif attention_type == "both":
         if self_target_modules is not None or cross_target_modules is not None:
             s_mods = self_target_modules if self_target_modules is not None else target_modules
             c_mods = cross_target_modules if cross_target_modules is not None else target_modules
