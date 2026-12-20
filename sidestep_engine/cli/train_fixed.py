@@ -143,7 +143,11 @@ def run_fixed(args: argparse.Namespace) -> int:
     torch.set_float32_matmul_precision("medium")
 
     # -- Build V2 config objects from CLI args --------------------------------
-    adapter_cfg, train_cfg = build_configs(args)
+    try:
+        adapter_cfg, train_cfg = build_configs(args)
+    except ValueError as exc:
+        print(f"[FAIL] Invalid configuration: {exc}", file=sys.stderr)
+        return 1
 
     # -- Dataset pre-flight (before loading the model) -------------------------
     dataset_dir = Path(getattr(train_cfg, "dataset_dir", "") or "")

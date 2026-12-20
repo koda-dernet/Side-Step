@@ -104,7 +104,7 @@ This is the main training subcommand. It includes all argument groups below.
 | `--target-modules` | | list | `q_proj k_proj v_proj o_proj` | Modules to apply adapter to. Space-separated |
 | `--target-mlp` / `--no-target-mlp` | | bool | `True` | Target MLP/FFN layers (`gate_proj`, `up_proj`, `down_proj`) |
 | `--bias` | | str | `none` | Bias training mode: `none`, `all`, `lora_only` |
-| `--attention-type` | | str | `both` | Attention layers to target: `self`, `cross`, `both` |
+| `--attention-type` | | str | `both` | Attention layers to target: `self`, `cross`, `both`, or `none` (opt out of attention training; trains MLP/FFN only, requires `--target-mlp`, ignores `fisher_map.json`) |
 | `--self-target-modules` | | list | `None` | Projections for self-attention only (when `--attention-type=both`) |
 | `--cross-target-modules` | | list | `None` | Projections for cross-attention only (when `--attention-type=both`) |
 

@@ -457,7 +457,7 @@ def _add_common_training_args(parser: argparse.ArgumentParser) -> None:
     g_lora.add_argument("--dropout", type=float, default=DEFAULT_DROPOUT, help=f"LoRA dropout (default: {DEFAULT_DROPOUT})")
     g_lora.add_argument("--target-modules", nargs="+", default=["q_proj", "k_proj", "v_proj", "o_proj"], help="Modules to apply adapter to")
     g_lora.add_argument("--bias", type=str, default=DEFAULT_BIAS, choices=["none", "all", "lora_only"], help=f"Bias training mode (default: {DEFAULT_BIAS})")
-    g_lora.add_argument("--attention-type", type=str, default=DEFAULT_ATTENTION_TYPE, choices=["self", "cross", "both"], help=f"Attention layers to target (default: {DEFAULT_ATTENTION_TYPE})")
+    g_lora.add_argument("--attention-type", type=str, default=DEFAULT_ATTENTION_TYPE, choices=["self", "cross", "both", "none"], help=f"Attention layers to target; 'none' opts out of attention training (MLP/FFN only, needs --target-mlp) (default: {DEFAULT_ATTENTION_TYPE})")
     g_lora.add_argument("--self-target-modules", nargs="+", default=None, help="Projections for self-attention only (used when --attention-type=both)")
     g_lora.add_argument("--cross-target-modules", nargs="+", default=None, help="Projections for cross-attention only (used when --attention-type=both)")
     g_lora.add_argument("--target-mlp", action=argparse.BooleanOptionalAction, default=True, help="Target MLP/FFN layers (gate_proj, up_proj, down_proj). On by default; use --no-target-mlp to disable")
