@@ -272,7 +272,7 @@ def _estimate_trainable_params(
     """
     if adapter_type == "oft":
         mods_per_attn = 4
-        attn_blocks = 2 if attention_type == "both" else 1
+        attn_blocks = {"both": 2, "none": 0}.get(attention_type, 1)
         mods = mods_per_attn * attn_blocks
         if target_mlp:
             mods += 3
@@ -288,6 +288,8 @@ def _estimate_trainable_params(
 
     if attention_type == "both":
         attn_params = lora_per_attn_block * 2 * num_layers
+    elif attention_type == "none":
+        attn_params = 0
     else:
         attn_params = lora_per_attn_block * num_layers
 

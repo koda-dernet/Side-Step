@@ -341,9 +341,10 @@ SCHEMA: Tuple[SchemaField, ...] = (
        cli=("--bias",), gui_id="full-bias",
        help="Bias training mode (default: {default})"),
     _f(name="attention_type", type="str", default="both", section=S_LORA,
-       choices=("self", "cross", "both"),
+       choices=("self", "cross", "both", "none"),
        cli=("--attention-type",), gui_id="full-attention-type",
-       help="Attention layers to target (default: {default})"),
+       help=("Attention layers to target; 'none' opts out of attention "
+             "training (MLP/FFN only, needs --target-mlp) (default: {default})")),
     _f(name="self_target_modules", type="str_list", default=None, section=S_LORA,
        cli=("--self-target-modules",), cli_nargs="+", cli_default_none=True,
        aggregate=False,

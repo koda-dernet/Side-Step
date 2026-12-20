@@ -276,6 +276,15 @@ def build_training_config(
     ignore_fisher = _get(p, "ignore_fisher_map", False)
     fisher_map_path = Path(p["dataset_dir"]) / "fisher_map.json"
 
+    if attention_type == "none" and not ignore_fisher and fisher_map_path.is_file():
+        # A Fisher map replaces target_modules wholesale and would silently
+        # re-enable attention adapters the user explicitly opted out of.
+        logger.warning(
+            "[Side-Step] Ignoring fisher_map.json: attention_type='none' "
+            "trains MLP layers only, and the map would re-add attention modules."
+        )
+        ignore_fisher = True
+
     if is_pp_compatible(adapter_type) and not ignore_fisher and fisher_map_path.is_file():
         from sidestep_engine.analysis.fisher.io import load_fisher_map
         fisher_data = load_fisher_map(
